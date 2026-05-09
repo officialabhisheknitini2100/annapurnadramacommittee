@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- CHANGE PAGE TITLE HERE -->
+  <title>annapurnadramacommittee</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts - Premium Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scrolling -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--           CUSTOM CURSOR                   -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--           SCROLL PROGRESS BAR             -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--    SECTION 0: CINEMATIC LOCK SCREEN       -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="lockScreen" class="lock-screen">
+    <canvas id="lockParticles"></canvas>
+    <div class="lock-content">
+      <!-- CHANGE LOCK SCREEN EMOJI / ICON HERE 
+      <div class="lock-icon">
+        <div class="lock-heart">❤️</div>
+        <div class="lock-ring"></div>
+        <div class="lock-ring lock-ring--2"></div>
+      </div>-->
+      <!-- CHANGE LOCK SCREEN TITLE HERE -->
+      <h1 class="lock-title">Enter Our World</h1>
+      <!-- CHANGE HINT TEXT HERE -->
+      <p class="lock-hint">One Hint: It Started With Us ❤️</p>
+      <div class="lock-input-wrap">
+        <div class="lock-dots">
+          <span class="dot" id="d1"></span>
+          <span class="dot" id="d2"></span>
+          <span class="dot" id="d3"></span>
+          <span class="dot" id="d4"></span>
+        </div>
+        <div class="lock-error" id="lockError">Hos me aaoo Anya betaaaa 😂</div>
+      </div>
+      <!-- MOBILE-FRIENDLY KEYPAD -->
+      <div class="keypad" id="keypad">
+        <button class="key" data-val="1">1</button>
+        <button class="key" data-val="2">2</button>
+        <button class="key" data-val="3">3</button>
+        <button class="key" data-val="4">4</button>
+        <button class="key" data-val="5">5</button>
+        <button class="key" data-val="6">6</button>
+        <button class="key" data-val="7">7</button>
+        <button class="key" data-val="8">8</button>
+        <button class="key" data-val="9">9</button>
+        <button class="key key--clear" data-val="clear">✕</button>
+        <button class="key" data-val="0">0</button>
+    
+        <button class="key key--enter" data-val="enter">✓</button>
+      </div>
+    
+ <div class="cd-footer">
+        <!-- CHANGE CD MODE FOOTER TEXT HERE -->
+        <span>Created By · Anushka Ratna ✿</span>
+      </div>
+
+      
+    </div>
+  </div>
+
+       
+
+    </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--    SECTION 1: CINEMATIC LOADER            -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <canvas id="loaderParticles"></canvas>
+    <div class="loader-content">
+      <!-- CHANGE LOADER TITLE / LOGO TEXT HERE -->
+      <div class="loader-logo">
+        <span class="loader-char" data-char="O">Annapurna</span>
+       
+
+        <span class="loader-char" data-char="S">Gang</span>
+        <br>
+        <span class="loader-char" data-char="t">presents</span>
+        
+      </div>
+      <div class="loader-subtitle">A cinematic friendship experience</div>
+      <div class="loader-line"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--   MAIN WEBSITE (hidden until unlocked)    -->
+  <!-- ══════════════════════════════════════════ -->
+  <div id="mainSite" class="main-site hidden">
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--    SECTION 2: HERO SECTION                -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="hero" class="hero">
+      <canvas id="heroParticles"></canvas>
+      <div class="aurora"></div>
+      <div class="hero-content">
+        <!-- CHANGE HERO MAIN HEADING HERE -->
+        <p class="hero-pre">CLASSIFIED FRIENDSHIP FILES</p>
+        <h1 class="hero-title">
+          <span class="line">Somehow,</span>
+          <span class="line italic">still together</span>
+        </h1>
+        <!-- CHANGE HERO SUBTITLE HERE -->
+        <p class="hero-sub">The kind of friendship movies are made of ✨</p>
+        <div class="hero-cta">
+          <button class="btn-primary magnetic" id="enterBtn">SCROLL AT YOUR OWN RISK 😭</button>
+        </div>
+      </div>
+      <!-- Floating glassmorphism shapes -->
+      <div class="float-shape fs1"></div>
+      <div class="float-shape fs2"></div>
+      <div class="float-shape fs3"></div>
+      <div class="hero-scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--    SECTION 3: EMOTIONAL TIMELINE          -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="timeline" class="timeline-section">
+      <div class="section-label">DOCUMENTED CHAOS</div>
+      <!-- CHANGE TIMELINE HEADING HERE -->
+      <h2 class="section-title reveal-text">Symptoms of this <br/><em>friendship</em></h2>
+      <div class="timeline">
+
+        <!-- CHANGE MEMORY 1 TEXT, DATE, EMOJI HERE -->
+        <div class="timeline-item" data-side="left">
+          <div class="timeline-dot">💫</div>
+          <div class="timeline-card glass-card">
+            <span class="t-date">STATUS REPORT</span>
+            <h3>Zero Peace Detected</h3>
+            <p>“Ever since this group formed, silence has become illegal.”</p>
+          </div>
+        </div>
+
+        <!-- CHANGE MEMORY 2 TEXT, DATE, EMOJI HERE -->
+        <div class="timeline-item" data-side="right">
+          <div class="timeline-dot">🌙</div>
+          <div class="timeline-card glass-card">
+            <span class="t-date">DAILY CONDITION</span>
+            <h3>Unlimited Nonsense</h3>
+            <p>Every conversation somehow turns into drama, gossip or unnecessary bakchodi.”</p>
+          </div>
+        </div>
+
+        <!-- CHANGE MEMORY 3 TEXT, DATE, EMOJI HERE -->
+        <div class="timeline-item" data-side="left">
+          <div class="timeline-dot">🌹</div>
+          <div class="timeline-card glass-card">
+            <span class="t-date">SIDE EFFECTS</span>
+            <h3>Emotional Attachment</h3>
+            <p>“Nobody planned to care this much. Unfortunately, it happened.”</p>
+          </div>
+        </div>
+
+        <!-- CHANGE MEMORY 4 TEXT, DATE, EMOJI HERE -->
+        <div class="timeline-item" data-side="right">
+          <div class="timeline-dot">✨</div>
+          <div class="timeline-card glass-card">
+            <span class="t-date">LATE NIGHT FILES</span>
+            <h3>Random 2:00 AM Talks</h3>
+            <p>“Most important conversations happen when everyone was supposed to sleep 😭”</p>
+          </div>
+        </div>
+
+        <!-- CHANGE MEMORY 5 TEXT, DATE, EMOJI HERE -->
+        <div class="timeline-item" data-side="left">
+          <div class="timeline-dot"> 😭</div>
+          <div class="timeline-card glass-card">
+            <span class="t-date">FINAL OBSERVATION</span>
+            <h3>Impossible To Leave Now</h3>
+            <p>“At this point, we’re all permanently stuck with each other 💖”</p>
+          </div>
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--    SECTION 4: PHOTO GALLERY               -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="gallery" class="gallery-section">
+      <div class="section-label">EVIDENCE</div>
+      <h2 class="section-title reveal-text">Gallery of Pure<br/><em>Nonsense</em></h2>
+      <div class="gallery-track-wrap">
+        <div class="gallery-track" id="galleryTrack">
+          <!-- ══════════════════════════════════ -->
+          <!-- ADD / CHANGE GALLERY PHOTOS HERE  -->
+          <!-- Replace src="" with your image    -->
+          <!-- paths or URLs. Add more .gallery- -->
+          <!-- item divs for more photos.        -->
+          <!-- ══════════════════════════════════ -->
+
+          <!-- GALLERY PHOTO 1 - CHANGE SRC HERE -->
+         <div class="gallery-item">
+            <div class="gallery-img-wrap">
+             <img src="image/image5.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 5 HERE -->
+            <div class="gallery-caption">"Annapurna Gang"</div>
+            </div>
+
+          <!-- GALLERY PHOTO 2 - CHANGE SRC HERE -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrap">
+              <video autoplay muted loop playsinline>
+                <source src="videos/video5.mp4" type="video/mp4">
+            </video>
+            </div>
+            <!-- CHANGE GALLERY CAPTION 2 HERE -->
+            <div class="gallery-caption">"Holi 2026 (meanwhile uncle waiting in car)"</div>
+          </div>
+
+          <!-- GALLERY PHOTO 3 - CHANGE SRC HERE -->
+         <div class="gallery-item">
+            <div class="gallery-img-wrap">
+             <img src="image/image6.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 8 HERE -->
+            <div class="gallery-caption">"No Caption Needed"</div>
+          </div>
+
+          <!-- GALLERY PHOTO 4 - CHANGE SRC HERE -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrap">
+              <img src="image/image7.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 4 HERE -->
+            <div class="gallery-caption">“Friendship level: public embarrassment” 😭</div>
+          </div>
+          </div>
+
+          <!-- GALLERY PHOTO 5 - CHANGE SRC HERE -->
+              <div class="gallery-track-wrap">
+        <div class="gallery-track" id="galleryTrack">
+          <div class="gallery-item">
+            <div class="gallery-img-wrap">
+             <img src="image/image4.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 5 HERE -->
+            <div class="gallery-caption">“Two Hoodies, One Braincell” 😭✨</div>
+          </div>
+
+          <!-- GALLERY PHOTO 6 - CHANGE SRC HERE -->
+          <div class="gallery-item">
+            <div class="gallery-img-wrap">
+             <img src="image/inage10.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 5 HERE -->
+            <div class="gallery-caption">“one kiss away from causing another rumor” 💀</div>
+          </div>
+
+          <!-- ADD MORE GALLERY ITEMS HERE — copy the block above -->
+      
+       <!-- GALLERY PHOTO 7 - CHANGE SRC HERE -->
+   
+          <div class="gallery-item">
+            <div class="gallery-img-wrap">
+            <video autoplay muted loop playsinline>
+                <source src="videos/video3.mp4" type="video/mp4">
+            </video>
+            </div>
+             <div class="gallery-caption">“Mentally Stable? Absolutely Not.”</div>
+          </div>
+            
+
+           <div class="gallery-item">
+            <div class="gallery-img-wrap">
+            <video autoplay muted loop playsinline>
+                <source src="videos/video4.mp4" type="video/mp4">
+            </video>
+            </div>
+            <!-- CHANGE GALLERY CAPTION 3 HERE -->
+            <div class="gallery-caption">“Just Two Idiots Existing”</div>
+          
+          </div>
+        </div>
+
+          <div class="gallery-track-wrap">
+                <div class="gallery-track" id="galleryTrack">
+           <div class="gallery-item">
+            <div class="gallery-img-wrap">
+             <img src="image/image3.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 9 HERE -->
+            <div class="gallery-caption">“The Most Civilized We Ever Looked”</div>
+          </div>
+
+          
+           <div class="gallery-item">
+            <div class="gallery-img-wrap">
+             <img src="image/image8.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 10 HERE -->
+            <div class="gallery-caption">"Chinkiiiiiii bsdkiiii"</div>
+          </div>
+       
+          <div class="gallery-item">
+            <div class="gallery-img-wrap">
+            <video autoplay muted loop playsinline>
+                <source src="videos/video6.mp4" type="video/mp4">
+            </video>
+            </div>
+            <!-- CHANGE GALLERY CAPTION 3 HERE -->
+            <div class="gallery-caption">“2 minute ke liye normal reh nahi sakte” 💀</div>
+          </div>
+           <div class="gallery-item">
+            <div class="gallery-img-wrap">
+             <img src="image/image9.jpeg" alt="Memory 3">
+            </div>
+            <!-- CHANGE GALLERY CAPTION 10 HERE -->
+            <div class="gallery-caption">“Accidentally aesthetic” 📸</div>
+          </div>
+          </div>
+          
+
+
+      <div class="gallery-drag-hint">← tap videos for full disaster mode →</div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--    SECTION 5: ROMANTIC NOTES              -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="notes" class="notes-section">
+      <div class="section-label">from the girls who ruin your peace daily 🎀</div>
+      <h2 class="section-title reveal-text">Official Drama<br/><em>Committee</em></h2>
+      <div class="notes-grid">
+
+        <!-- CHANGE ROMANTIC NOTE 1 HERE -->
+        <div class="note-card glass-card magnetic">
+          <div class="note-icon">😣💔</div>
+          <p>“She was peaceful once… then we adopted her.”</p>
+        </div>
+
+        <!-- CHANGE ROMANTIC NOTE 2 HERE -->
+        <div class="note-card glass-card magnetic">
+          <div class="note-icon">🐥💋</div>
+          <p>“Her biggest mistake was becoming friends with us.”</p>
+        </div>
+
+        <!-- CHANGE ROMANTIC NOTE 3 HERE -->
+        <div class="note-card glass-card magnetic">
+          <div class="note-icon">😊✨</div>
+          <p>“Every friend group has one innocent victim.”</p>
+        </div>
+
+        <!-- CHANGE ROMANTIC NOTE 4 HERE -->
+        <div class="note-card glass-card magnetic">
+          <div class="note-icon">💅😭</div>
+          <p>“Her biggest achievement is tolerating this friend group.”</p>
+        </div>
+
+         <!-- CHANGE ROMANTIC NOTE 5 HERE -->
+        <div class="note-card glass-card magnetic">
+          <div class="note-icon">🎀🤍</div>
+          <p>“She deserves better friends honestly.”</p>
+        </div>
+
+         <!-- CHANGE ROMANTIC NOTE 6 HERE -->
+        <div class="note-card glass-card magnetic">
+          <div class="note-icon">🎭🍿</div>
+          <p>“Now starring in our daily drama without consent.”</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--    SECTION 6: LOVE LETTER                 -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="letter" class="letter-section">
+      <div class="section-label">FROM THE ANNAPURNA GANG ✨</div>
+      <h2 class="section-title reveal-text">An open<br/><em>letter</em></h2>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <div class="envelope-front">
+              <!-- CHANGE ENVELOPE LABEL HERE -->
+              <span class="env-label">To the girl who became part of our chaos ✨</span>
+              <div class="env-heart">❤️</div>
+            </div>
+          </div>
+        </div>
+        <div class="letter-paper" id="letterPaper">
+          <!-- CHANGE LOVE LETTER TEXT HERE -->
+          <!-- CHANGE LOVE LETTER OPENING HERE -->
+          <p class="letter-line" style="--i:0">Dear Anya, 💌✨</p>
+          <!-- CHANGE LOVE LETTER BODY LINES HERE -->
+          <p class="letter-line" style="--i:1">Happy Birthday to the most emotionally exhausted member of our group 🤍🎂</p>
+          <p class="letter-line" style="--i:2">Honestly, none of us expected that one random friendship would turn into this much chaos, drama, late-night bakchodi, and emotional attachment 💅😭</p>
+          <p class="letter-line" style="--i:3">Somewhere between the random conversations, stupid jokes, unnecessary bullying, group chat drama, and “sun na ek baat bolu” moments… you became one of the most important parts of our everyday lives 🫶🏻✨</p>
+          <p class="letter-line" style="--i:4">Life was definitely more peaceful before you… but also way more boring 🌷</p>
+          <p class="letter-line" style="--i:5">Thank you for always listening to our nonsense, surviving our mood swings, tolerating the drama committee daily, and still choosing to stay 🤡💖
+Your patience honestly deserves an award at this point.</p>
+          <p class="letter-line" style="--i:6">You’re genuinely one of the sweetest people ever, and we hope this year gives you everything good — happiness, peace, success, good memories, and lots of reasons to smile 🤍✨</p>
+          <p class="letter-line" style="--i:7">Please stay the same kind, caring, funny, and comforting person you are 🥹🌸</p>
+          <!-- CHANGE LOVE LETTER SIGN OFF HERE -->
+
+          <p class="letter-line" style="--i:8">And remember....
+every friend group has one innocent victim… unfortunately, it’s you 🎀😭
+Happy Birthday Once again, Anya 💌✨</p>
+
+        
+
+               <pre class="letter-line letter-sign" style="--i:9">lovingly signed by,
+Official Annapurna Gang 🎀</pre>
+        </div>
+        <button class="btn-primary magnetic" id="openEnvelope">Open the letter ✉️</button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--    SECTION 7: HIDDEN SURPRISES            -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="surprises" class="surprises-section">
+      <div class="section-label">Secrets</div>
+      <h2 class="section-title reveal-text">Friendship <br/><em>Evidence Folder 📂</em></h2>
+      <p class="surprise-hint">“Warning: too many inside jokes ahead 💌”</p>
+      <div class="hearts-grid">
+        <!-- CHANGE SECRET MESSAGE 1 HERE -->
+         <div class="secret-heart" data-message="Yaad hai… puri library dhundne ke baad pata chala course abbreviation hi galat tha 😭📚">🐒</div>
+        <!-- CHANGE SECRET MESSAGE 2 HERE -->
+        <div class="secret-heart" data-message="Navratri me full ready hoke college aagyi thi… aur ID card PG me reh gaya tha 💀✨">🧠</div>
+        <!-- CHANGE SECRET MESSAGE 3 HERE -->
+        <div class="secret-heart" data-message="हमने छोड़ के जो कोई खास होगा तो नाश होगा रे नाश होगा रे">🔪</div>
+        <!-- CHANGE SECRET MESSAGE 4 HERE -->
+        <div class="secret-heart" data-message="Singh singh Dhruv singh Jiju me jiju Dhruv jiju">👀</div>
+        <!-- CHANGE SECRET MESSAGE 5 HERE -->
+        <div class="secret-heart" data-message=" mess ma Tushar aur ‘loda loda’ wali gaali 💀">🪦</div>
+        <!-- CHANGE SECRET MESSAGE 6 HERE -->
+        <div class="secret-heart" data-message="‘with love, 4 toffee vali bestie’ 🍬💖">💀</div>
+        <!-- ADD MORE SECRET HEARTS HERE — copy the line above -->
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--    SECTION 8: FINAL ENDING                -->
+    <!-- ══════════════════════════════════════════ -->
+    <section id="ending" class="ending-section">
+      <canvas id="endingParticles"></canvas>
+      <!-- CHANGE ENDING HEADING HERE -->
+      <h2 class="ending-title">
+        <span>And so</span>
+        <em>the story continues…</em>
+      </h2>
+      <!-- CHANGE ENDING SUBTITLE HERE -->
+      <p class="ending-sub">The Annapurna committee will return with more nonsense soon ✨.</p>
+      <div class="ending-hearts">
+        <span class="e-heart" style="--d:0s">❤️</span>
+        <span class="e-heart" style="--d:.3s">💕</span>
+        <span class="e-heart" style="--d:.6s">✨</span>
+        <span class="e-heart" style="--d:.9s">💫</span>
+        <span class="e-heart" style="--d:1.2s">🌹</span>
+      </div>
+      <!-- CHANGE FOOTER CREATOR NAME HERE -->
+      <footer class="footer">
+        <span class="footer-text">Created By Anushka Ratna</span>
+        <span class="footer-heart">❤️</span>
+      </footer>
+    </section>
+
+  </div><!-- end #mainSite -->
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--    FLOATING MUSIC PLAYER                  -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="music-player" id="musicPlayer">
+    <div class="vinyl" id="vinyl">
+      <div class="vinyl-inner">
+        <!-- CHANGE MUSIC COVER IMAGE HERE -->
+        <!-- Replace the emoji with: <img src="your-cover.jpg" alt="cover" /> -->
+        <span class="vinyl-emoji">🎵</span>
+      </div>
+    </div>
+    <div class="music-info">
+      <!-- CHANGE SONG TITLE HERE -->
+      <div class="music-title">Background music of our nonsense ✨</div>
+      <!-- CHANGE ARTIST NAME HERE -->
+      <div class="music-artist">officially approved by the Annapurna Gang 😭</div>
+      <div class="visualizer" id="visualizer">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <button class="music-btn" id="musicPlayBtn" aria-label="Play/Pause">▶</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--    SECRET MESSAGE POPUP                   -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="secret-popup" id="secretPopup">
+    <div class="secret-popup-inner glass-card">
+      <div class="secret-popup-emoji" id="popupEmoji">💌</div>
+      <p id="popupText"></p>
+      <button class="secret-close" id="secretClose">Close ✕</button>
+    </div>
+  </div>
+
+  <!-- AUDIO ELEMENT — MAIN WEBSITE -->
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- CHANGE MAIN SONG HERE (Password 0824)          -->
+  <!-- Replace src with your .mp3 path or URL         -->
+  <!--   Local file:  src="your-song.mp3"             -->
+  <!--   Online link: src="https://example.com/s.mp3" -->
+  <!-- ══════════════════════════════════════════════ -->
+  <audio id="bgMusic" loop>
+    <!-- CHANGE MUSIC FILE HERE -->
+    <source src="audio1.mp3" type="audio1/mp3" />
+  </audio>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!--   CD MODE — SECRET EXPERIENCE (Password: 0626)          -->
+  <!--   This entire section is hidden until 0626 is entered   -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <div id="cdMode" class="cd-mode hidden">
+
+    <!-- Ambient canvas particles -->
+    <canvas id="cdParticles"></canvas>
+
+    <!-- Soft dreamy background blobs -->
+    <div class="cd-aurora"></div>
+    <div class="cd-blob cd-blob--1"></div>
+    <div class="cd-blob cd-blob--2"></div>
+    <div class="cd-blob cd-blob--3"></div>
+
+    <!-- Floating hearts / sparkles (subtle) -->
+    <div class="cd-floaters" id="cdFloaters"></div>
+
+    <div class="cd-layout">
+
+      <!-- ══════════════ TOP BAR ══════════════ -->
+      <div class="cd-topbar">
+        <!-- CHANGE CD MODE TITLE HERE -->
+        <span class="cd-logo">our mixtape ✿</span>
+        <div class="cd-topbar-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- ══════════════ MAIN CD DISC ══════════════ -->
+      <div class="cd-center">
+
+        <!-- Outer glow ring -->
+        <div class="cd-outer-ring">
+          <div class="cd-ring-glow"></div>
+
+          <!-- Main CD disc — spinning container -->
+          <div class="cd-disc-wrap" id="cdDiscWrap">
+            <div class="cd-disc" id="cdDisc">
+
+              <!-- CD rainbow shine layer -->
+              <div class="cd-shine"></div>
+
+              <!-- ══════════════════════════════════════ -->
+              <!-- CHANGE CD IMAGE HERE                   -->
+              <!-- Option A — use an image:               -->
+              <!--   Remove the .cd-art-default div        -->
+              <!--   Uncomment the img tag below           -->
+              <!--   Replace src with your photo path      -->
+              <!-- ══════════════════════════════════════ -->
+              <!-- <img class="cd-art-img" src="your-cd-cover.jpg" alt="CD Art" /> -->
+
+              <!-- Option B — default gradient art (shown when no image) -->
+              <div class="cd-art-default" id="cdArtDefault">
+                <!-- CHANGE CD CENTER EMOJI / TEXT HERE -->
+                <span class="cd-art-emoji">🌸</span>
+              </div>
+
+              <!-- CD center hole -->
+              <div class="cd-hole">
+                <div class="cd-hole-inner"></div>
+              </div>
+
+              <!-- CD track rings (decorative) -->
+              <div class="cd-tracks">
+                <div class="cd-track" style="--r:38%"></div>
+                <div class="cd-track" style="--r:48%"></div>
+                <div class="cd-track" style="--r:57%"></div>
+                <div class="cd-track" style="--r:65%"></div>
+                <div class="cd-track" style="--r:72%"></div>
+                <div class="cd-track" style="--r:78%"></div>
+                <div class="cd-track" style="--r:83%"></div>
+              </div>
+
+            </div>
+          </div><!-- end cd-disc-wrap -->
+
+          <!-- Reflection/shadow under disc -->
+          <div class="cd-shadow"></div>
+        </div><!-- end cd-outer-ring -->
+
+      </div><!-- end cd-center -->
+
+      <!-- ══════════════ SONG INFO ══════════════ -->
+      <div class="cd-info">
+        <!-- CHANGE SONG TITLE IN CD MODE HERE -->
+        <div class="cd-song-title" id="cdSongTitle">Add Your Song ♪</div>
+        <!-- CHANGE ARTIST NAME IN CD MODE HERE -->
+        <div class="cd-song-artist" id="cdSongArtist">Your Artist Name</div>
+
+        <!-- Animated waveform bars -->
+        <div class="cd-wave" id="cdWave">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- ══════════════ CONTROLS ══════════════ -->
+      <div class="cd-controls">
+        <!-- Progress bar -->
+        <div class="cd-progress-wrap">
+          <span class="cd-time" id="cdCurrentTime">0:00</span>
+          <div class="cd-progress-bar" id="cdProgressBar">
+            <div class="cd-progress-fill" id="cdProgressFill"></div>
+            <div class="cd-progress-thumb" id="cdProgressThumb"></div>
+          </div>
+          <span class="cd-time" id="cdDuration">0:00</span>
+        </div>
+
+        <!-- Play / Pause button -->
+        <div class="cd-btn-row">
+          <button class="cd-btn cd-btn--play" id="cdPlayBtn" aria-label="Play/Pause">
+            <span id="cdPlayIcon">▶</span>
+          </button>
+        </div>
+
+        <!-- CHANGE VOLUME DEFAULT HERE (see script.js CONFIG_CD.volume) -->
+        <div class="cd-volume-row">
+          <span class="cd-vol-icon">🔈</span>
+          <input type="range" class="cd-volume-slider" id="cdVolumeSlider" min="0" max="1" step="0.01" value="0.7" />
+          <span class="cd-vol-icon">🔊</span>
+        </div>
+      </div>
+
+      <!-- ══════════════ ROMANTIC NOTE ══════════════ -->
+      <!-- CHANGE CD MODE ROMANTIC NOTE HERE -->
+      <div class="cd-note">
+        <p>"Every song reminds me of you… 🌸"</p>
+      </div>
+
+      <!-- ══════════════ FOOTER ══════════════ -->
+      <div class="cd-footer">
+        <!-- CHANGE CD MODE FOOTER TEXT HERE -->
+        <span>made with love · Anushka Ratna ✿</span>
+      </div>
+
+    </div><!-- end cd-layout -->
+
+    <!-- ══════════════════════════════════════════════ -->
+    <!-- CD MODE AUDIO                                  -->
+    <!-- CHANGE CD MODE SONG HERE                       -->
+    <!--   Local file:  src="your-cd-song.mp3"          -->
+    <!--   Online URL:  src="https://link/to/song.mp3"  -->
+    <!-- ══════════════════════════════════════════════ -->
+    <audio id="cdAudio" loop>
+      <!-- CHANGE AUDIO FILE HERE — replace src="" with your file -->
+      <source src="" type="audio/mpeg" />
+    </audio>
+
+  </div><!-- end #cdMode -->
+
+  <script src="script.js"></script>
+</body>
+</html>
